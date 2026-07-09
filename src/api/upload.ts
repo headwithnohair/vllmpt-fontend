@@ -23,14 +23,20 @@ export async function uploadToMinio(presignedUrl: string, file: File): Promise<s
   return (res.headers['etag'] || '').replace(/^"|"$/g, '')
 }
 
-// export async function checkFileExist(UploadRecord: UploadRecord) {
-//   const res = await axios.post(`${BASE_URL}/file/upload/UploadUrl`, { fileName })
-//   return res.data as {
-//     code: number
-//     message: string
-//     data: {
-//       objectName: string
-//       presignedUrl: string
-//     } | null
-//   }
-// }
+/** 文件向量化入库 */
+export interface IndexFileParams {
+  objectName: string
+  fileSize: number
+  MimeType: string
+  businessId?: string
+  etag: string
+}
+
+export async function indexFile(params: IndexFileParams) {
+  const res = await axios.post(`${BASE_URL}/indexAction/file`, params)
+  return res.data as {
+    code: number
+    message: string
+    data: string | null
+  }
+}
